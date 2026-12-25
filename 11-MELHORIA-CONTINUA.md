@@ -1,0 +1,84 @@
+# 11. Melhoria contínua
+
+Cada projeto termina deixando o framework um pouco melhor. A IA sugere, o Alisson aprova.
+
+## Durante o projeto: anotar
+
+O `HANDOFF.md` de todo projeto tem a seção **"Aprendizados para o framework"**. A IA anota na hora quando:
+- o Alisson corrigiu a mesma coisa duas vezes;
+- uma tarefa foi refeita;
+- uma regra do framework atrapalhou, faltou ou foi ignorada;
+- um componente, texto ou prompt funcionou tão bem que serve para outros;
+- algo levou mais que o dobro do tempo previsto.
+
+Uma linha basta:
+
+`25/12/2026 | o que aconteceu | prova (commit, print, relatório) | sugestão | parte do framework`
+
+A IA **não edita o framework** durante o projeto. Assim uma sessão não muda a regra que outra está usando.
+
+## Quando revisar
+
+- **Fim das fases 4 e 7** e no encerramento do projeto.
+- **Na hora**, se o problema envolver segurança, perda de dado ou dinheiro.
+- **A cada três meses**, uma limpeza geral.
+
+Use o [prompt de melhoria](12-MODELOS/PROMPT-MELHORAR-FRAMEWORK.md).
+
+## O que merece virar regra
+
+A sugestão entra se responder "sim" às quatro:
+1. Aconteceu em dois projetos, ou uma vez com prejuízo grande?
+2. Serve para outros projetos? Se é só deste, vai para o `AGENTS.md` dele.
+3. Dá para conferir se foi cumprida? "Capriche no visual" não dá; "testar em 390 px" dá.
+4. Vale o que custa? Toda regra ocupa leitura em todos os projetos.
+
+| O que aprendemos | Para onde vai |
+|---|---|
+| Regra de decisão | parte 01 a 09 |
+| Erro com história | [10-LICOES.md](10-LICOES.md) |
+| Pergunta que faltou no começo | [ficha do projeto](12-MODELOS/PROJETO-MODELO.md) |
+| Algo que se repete | novo arquivo em `12-MODELOS` |
+| Preferência de um cliente | `AGENTS.md` do projeto |
+
+## Como aplicar
+
+1. A IA mostra uma tabela: sugestão, prova, texto atual, texto novo e efeito esperado.
+2. O Alisson aprova, muda ou recusa cada linha.
+3. A IA altera **a regra antiga** em vez de escrever outra parecida.
+4. Confere os links, o resumo no `00-LEIA-PRIMEIRO.md` e se nenhuma outra parte ficou contradizendo.
+5. Sobe a versão e escreve uma linha no histórico.
+6. Faz o commit e o push do framework.
+7. No projeto de origem, marca o aprendizado como "aplicado na versão X" ou "recusado: motivo".
+
+**Versão:** texto e correção sobem o último número (1.0.1). Regra nova sobe o do meio (1.1). Mudança que obriga projetos a se adaptarem sobe o primeiro (2.0).
+
+Projeto em andamento continua com a versão anotada na ficha. Regra de segurança vale para todos na hora.
+
+## Para não inchar
+
+- `00-LEIA-PRIMEIRO.md` e a parte 13 até 8 mil caracteres cada. Partes 01 a 10, até 10 mil. O que é raro vai para `14-CONSULTA`.
+- Regra que ninguém usou em três projetos é candidata a sair.
+- Duas regras que dizem quase o mesmo viram uma.
+- Exemplo só fica se explicar melhor do que a regra.
+
+## Como saber se está melhorando
+
+No encerramento, a IA responde na ficha, com dado do projeto:
+1. Quantas tarefas foram refeitas, e por quê?
+2. O que o Alisson precisou repetir?
+3. Em que fase o projeto ficou parado, e esperando o quê?
+4. Que parte do framework foi útil e qual foi ignorada?
+
+Se as tarefas refeitas não diminuírem de um projeto para o outro, o framework está crescendo sem ajudar.
+
+## Histórico de versões
+
+| Versão | Data | Mudança | Origem |
+|---|---|---|---|
+| 1.5 | 25/12/2026 | Novo guia da Vercel em `14-CONSULTA`; conferir se o repositório é privado antes do primeiro push; ver onde a peça vai ficar antes de desenhar; "Quem faz" em todo plano | `medidor-planos` e `medidor-celular` |
+| 1.4 | 25/12/2026 | Passo a passo de projeto em andamento na parte 13; o iniciador usa um pedido para projeto novo e outro para projeto existente | Pedido do Alisson |
+| 1.3 | 25/12/2026 | Tom de voz no `CLAUDE.md` da pasta de projetos, com cópia nos modelos para entrar no backup | Pedido do Alisson |
+| 1.2 | 25/12/2026 | Menos gasto: casos raros das partes 02, 04 e 06 foram para `14-CONSULTA`; regras de economia na parte 13; limite para o HANDOFF; prompts de continuar projeto e enxugar HANDOFF | HANDOFFs com mais de 100 mil caracteres em três projetos |
+| 1.1 | 25/12/2026 | Nova parte 13: como o Claude Code planeja, conversa e entrega, e o que faz com "leia essa pasta". Parte 02 com o plugin do Codex testado e a rotina no VS Code | Pedido do Alisson depois do teste no projeto do tio Carlinhos |
+| 1.0 | 25/12/2026 | Primeira versão. O `metodo-de-trabalho-ia.md` foi dividido por assunto. Novas: filosofia, fases, desenho de banco, páginas, facilidade de uso, repasse entre Claude Code e Codex, melhoria contínua | Método e projetos até dez/2026 |
