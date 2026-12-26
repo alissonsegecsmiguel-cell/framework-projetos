@@ -62,7 +62,24 @@ Pronto quando: [o que dá para conferir]
 Preciso de você: [decisão, ou "só o ok"]
 ```
 
-Todo plano diz "Quem faz". Código maior fica com o Codex, a não ser que o Alisson aceite outra divisão.
+Todo plano diz "Quem faz", pela regra de "Quem escreve o código".
+
+### Quem escreve o código
+
+**Vai para o Codex** quando tiver pelo menos um destes:
+- tela, página ou função nova;
+- mudança em mais de 3 arquivos de código;
+- mais de umas 100 linhas de código;
+- a mesma mudança repetida em vários lugares ou idiomas;
+- muitos testes automáticos novos.
+
+**Fica com o Claude Code:** texto, cor, espaçamento, defeito com causa já encontrada em até 3 arquivos, documentos, conferência e commit.
+
+- Confira a lista **antes da primeira edição** e de novo quando a tarefa crescer. Passou do limite no meio: pare, conte ao Alisson e repasse o resto.
+- Não divida um trabalho grande em pedaços pequenos para ficar com ele.
+- Quer fazer algo da primeira lista? Diga o motivo no plano e espere o ok.
+- Codex sem limite, com erro ou sem resposta: avise e pergunte antes de assumir.
+- Em dinheiro, permissão e banco, quem escreveu não é quem revisa.
 
 Pedido pequeno e claro não precisa de plano: faça e conte. Pedido médio ou grande espera o "ok".
 

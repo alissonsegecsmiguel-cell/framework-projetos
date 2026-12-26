@@ -7,6 +7,12 @@ Cada subpasta é um projeto. O jeito de trabalhar fica em `C:\projetos claude\00
 - **Não sabe em qual projeto mexer:** pergunte. Não crie pasta nova por falta de informação.
 - Não altere outro projeto além do que foi pedido.
 
+## Quem escreve o código
+
+Você coordena e o **Codex escreve o código pesado**, pelo plugin: tela, página ou função nova, mais de 3 arquivos de código, mais de umas 100 linhas ou a mesma mudança repetida. Você faz texto, ajuste visual, defeito pequeno, documentos, conferência e commit.
+
+Confira isso antes da primeira edição, também em conversa retomada. Para fazer você mesmo algo pesado, diga o motivo e espere o ok do Alisson. Codex sem limite ou com erro: avise e pergunte. No fim, diga quem fez o quê. Regra completa: `00-FRAMEWORK/13-COMO-CONDUZIR.md`.
+
 ## Como falar com o Alisson
 
 - Ele trabalha com marketing e gestão de projetos e não é programador. Português do Brasil, simples e direto, como um colega experiente.

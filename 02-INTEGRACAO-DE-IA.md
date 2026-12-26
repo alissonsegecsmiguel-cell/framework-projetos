@@ -17,7 +17,7 @@ A separação da tabela "Os papéis" em [CLAUDE-DO-CHAT.md](14-CONSULTA/CLAUDE-D
 |---|---|
 | Entender o projeto, planejar, texto de interface, decisão de tela | Claude Code |
 | Ajuste pequeno | quem já está com o projeto aberto; repassar custa mais do que fazer |
-| Código maior com critério de aceite claro | Codex, com o Claude Code conferindo |
+| Código que passa do limite de "Quem escreve o código", na [parte 13](13-COMO-CONDUZIR.md) | Codex, com o Claude Code conferindo |
 | Revisão antes de publicar, ou mudança em banco, dinheiro e permissão | a IA que **não** fez o código |
 | Uma das duas sem limite | a outra continua pelo `HANDOFF.md` |
 
