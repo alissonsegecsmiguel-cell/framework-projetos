@@ -1,6 +1,6 @@
 # Framework de projetos do Alisson
 
-Versão 1.6, de 25/12/2026. Vale para páginas, sites, sistemas, apps, dashboards e documentos feitos com IA.
+Versão 1.7, de 26/12/2026. Vale para páginas, sites, sistemas, apps, dashboards e documentos feitos com IA.
 
 **Todo projeto começa por este arquivo.** Ele resume cada parte e diz o que ler em cada situação. Leia só o que a tarefa pede: abrir tudo gasta limite à toa.
 
@@ -46,6 +46,7 @@ Versão 1.6, de 25/12/2026. Vale para páginas, sites, sistemas, apps, dashboard
 | Passar trabalho entre Claude Code e Codex, ou retomar | 02 |
 | Publicar ou liberar para pessoas | 05 (fase 7) e 09; com login, o checklist de 14, "Supabase" |
 | Publicar na Vercel, guardar dados nela ou criar app instalável | 14, "Vercel" |
+| Script do Google (planilha, agenda, e-mail) | 14, "Google Apps Script": o Claude altera sozinho |
 | Correção pequena | só o `AGENTS.md` e o `HANDOFF.md` do projeto |
 | Fim de fase ou de projeto | 11 |
 
