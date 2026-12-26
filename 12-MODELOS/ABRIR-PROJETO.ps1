@@ -65,10 +65,13 @@ if (-not $geral -and $numero -gt 0) {
   $continuar = $resposta.Trim() -ne 'N'
 }
 
-Start-Process -FilePath $code -ArgumentList @('--profile', $perfil, ('"' + $pasta + '"'))
+# O VS Code abre fora desta janela. Aberto direto pelo Code.exe, ele fica preso a ela e fecha junto.
+$codeCmd = Join-Path (Split-Path $code -Parent) 'bin\code.cmd'
+if (-not (Test-Path -LiteralPath $codeCmd)) { Write-Host '  Não encontrei o arquivo que abre o VS Code: ' $codeCmd; Read-Host '  Enter para fechar'; exit 1 }
+Start-Process -FilePath $codeCmd -ArgumentList @('--profile', $perfil, ('"' + $pasta + '"')) -WindowStyle Hidden
 Write-Host ''
 Write-Host '  Abrindo...'
 # Para continuar, basta abrir a pasta: o VS Code traz de volta a aba da última conversa.
 if ($continuar) { exit 0 }
 Start-Sleep -Seconds $espera
-Start-Process ('vscode://anthropic.claude-code/open?prompt=' + [uri]::EscapeDataString($pedido))
+Start-Process -FilePath explorer.exe -ArgumentList ('"vscode://anthropic.claude-code/open?prompt=' + [uri]::EscapeDataString($pedido) + '"')
