@@ -1,6 +1,6 @@
 # Framework de projetos do Alisson
 
-Versão 1.7, de 26/12/2026. Vale para páginas, sites, sistemas, apps, dashboards e documentos feitos com IA.
+Versão 1.8, de 28/12/2026. Vale para páginas, sites, sistemas, apps, dashboards e documentos feitos com IA.
 
 **Todo projeto começa por este arquivo.** Ele resume cada parte e diz o que ler em cada situação. Leia só o que a tarefa pede: abrir tudo gasta limite à toa.
 
@@ -29,7 +29,7 @@ Versão 1.7, de 26/12/2026. Vale para páginas, sites, sistemas, apps, dashboard
 | [11-MELHORIA-CONTINUA.md](11-MELHORIA-CONTINUA.md) | Como cada projeto melhora este framework, quem aprova e o histórico de versões. |
 | [12-MODELOS](12-MODELOS/00-LEIA-PRIMEIRO.md) | Arquivos prontos para copiar e prompts prontos para colar. |
 | [13-COMO-CONDUZIR.md](13-COMO-CONDUZIR.md) | **Sempre.** Como o Claude Code planeja, conversa, repassa ao Codex e entrega. O que fazer quando o Alisson diz "leia essa pasta". |
-| [14-CONSULTA](14-CONSULTA/00-LEIA-PRIMEIRO.md) | Guias para casos específicos: Supabase, Vercel, fila de tarefas, pedidos de cliente, plugin do Codex, IA que travou. **Só quando o caso aparecer.** |
+| [14-CONSULTA](14-CONSULTA/00-LEIA-PRIMEIRO.md) | Guias para casos específicos: Supabase, Vercel, sistemas financeiros, fila de tarefas, pedidos de cliente, plugin do Codex, IA que travou. **Só quando o caso aparecer.** |
 
 ## O que ler
 
@@ -40,6 +40,7 @@ Versão 1.7, de 26/12/2026. Vale para páginas, sites, sistemas, apps, dashboard
 | Tela de sistema ou app | 08; e 07 se mexer no design system |
 | Tabela, login, permissão ou integração | 06 e 09 |
 | Valores em dinheiro ou indicadores | 08, "Sistemas com dinheiro e números" |
+| Sistema financeiro com comprovante, fatura ou lançamento pelo celular | 14, "Sistemas financeiros" |
 | Conferir entrega | 04 |
 | Fila de tarefas ou trabalho sem o Alisson | 14, "Fila e tarefas escritas" |
 | Ajustes pedidos por cliente | 14, "Pedidos do cliente" |

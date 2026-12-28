@@ -68,6 +68,13 @@ A regra é aplicada no banco (RLS), em toda tabela. Esconder um botão não impe
 
 A migração já aplicada não se edita. Correção é uma migração nova.
 
+**Planilha, agenda ou outro lugar com dado real em uso** segue a mesma ideia:
+1. Cópia de segurança com a data no nome.
+2. Ensaio completo em outra cópia, sem tocar na verdadeira.
+3. Totais e quantidades anotados antes e comparados depois. Só pode mudar o que foi pedido.
+4. Se os dois lados se atualizam sozinhos, atualize de novo e confira que nada voltou, duplicou ou ficou pendente.
+5. Só então a mudança vai para a verdadeira, igual à ensaiada.
+
 ## Supabase
 
 Contas, chaves, e-mail, backup, convites, notificações, integrações e a lista de conferência antes de liberar estão em [SUPABASE.md](14-CONSULTA/SUPABASE.md). Leia só o título que a tarefa pede. O mínimo que vale sempre:

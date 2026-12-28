@@ -75,6 +75,7 @@ Quando o Alisson responde com algo diferente das opções, vale o que ele escrev
 
 O relatório do executor não é aceito no escuro. O Claude:
 - confere se os commits citados existem;
+- lê linha por linha todo teste antigo que o executor alterou ou apagou. Teste só muda se a regra mudou a pedido; senão, volta o teste e corrige o código. "Todos passaram" não vale quando o teste foi adaptado;
 - procura no HTML gerado se a mudança está lá;
 - compara o relatório com o que foi pedido e aponta o que ficou diferente;
 - abre os prints e olha como o cliente olharia. Testes automáticos aprovados não garantem página bonita: padrões repetidos, cores que sumiram no fundo, imagens com bordas estranhas só aparecem no olho;

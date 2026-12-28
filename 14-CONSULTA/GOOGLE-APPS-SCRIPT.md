@@ -18,7 +18,7 @@ Antes de pedir o login, veja se ele já existe: `npx -y @google/clasp list` most
 2. **Baixar** em uma pasta temporária vazia, fora do projeto: `npx -y @google/clasp clone <código>`.
 3. **Comparar** com a versão nova. Só siga se a diferença for a esperada: o Alisson pode ter mexido direto no Google.
 4. **Guardar a versão atual**, fora do Git se tiver dado real.
-5. **Testar** o código neste computador antes de enviar.
+5. **Testar** o código neste computador antes de enviar. Se ele muda planilha em uso, ensaie numa cópia, como em "Mudar um banco que já tem dados", na [parte 06](../06-BANCO-DE-DADOS.md).
 6. **Enviar** com `npx -y @google/clasp push`. Ele troca o projeto inteiro: arquivo que não estiver na pasta some do Google. Mantenha todos os arquivos, os mesmos nomes e o `appsscript.json`.
 7. **Conferir**: baixar de novo em outra pasta e comparar.
 8. **Avisar o Alisson** do que mudou e de como ver o resultado.

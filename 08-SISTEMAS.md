@@ -49,6 +49,8 @@ Ler foto, resumir ou classificar exige um serviço com chave no servidor, em ger
 3. mostre o que a IA leu para a pessoa conferir **antes** de salvar;
 4. permita fazer a mesma coisa na mão, para quando a IA errar.
 
+Exceção: em sistema financeiro, comprovante é lido de graça no próprio aparelho. Veja [SISTEMAS-FINANCEIROS.md](14-CONSULTA/SISTEMAS-FINANCEIROS.md).
+
 ## Sistemas com dinheiro e números
 
 Valem para sistema financeiro, dashboard e qualquer tela que mostra valores.

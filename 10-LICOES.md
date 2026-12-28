@@ -6,6 +6,8 @@ O que já custou caro. Leia no início de um projeto parecido e no fim de cada f
 
 | Data | Projeto | O que houve | Regra que ficou |
 |---|---|---|---|
+| 28/12/2026 | Financeiro pessoal | A IA usou valores reais em exemplos e testes | Procurar dado real antes de cada commit (parte 09) |
+| 28/12/2026 | Financeiro pessoal | O executor alterou um teste antigo e inverteu uma regra que já valia, com tudo passando | Teste antigo alterado é lido linha por linha (parte 04) |
 | 24/12/2026 | INTEGREX.IA | A fila passou de 13 tarefas antes de compararmos com ferramentas prontas | A fase 0 pergunta o que já existe |
 | 24/12/2026 | INTEGREX.IA | O agente não reconheceu o caminho citado e criou um projeto vazio | Na dúvida sobre o projeto, perguntar. Nunca criar pasta por falta de informação |
 | 24/12/2026 | INTEGREX.IA | Cortar informações para gastar menos tirou a data, e a IA inventou o dia | Economia não remove o que a IA precisa para responder certo |
