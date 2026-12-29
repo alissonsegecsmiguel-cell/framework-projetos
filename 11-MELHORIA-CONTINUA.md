@@ -76,6 +76,7 @@ Se as tarefas refeitas não diminuírem de um projeto para o outro, o framework 
 
 | Versão | Data | Mudança | Origem |
 |---|---|---|---|
+| 1.13 | 29/12/2026 | O guia de artes e vídeos ganhou a parte de som: música livre, trecho certo, sons discretos e volume | Pedido do Alisson, depois do vídeo com música |
 | 1.12 | 29/12/2026 | Guia novo em `14-CONSULTA` para arte e vídeo curto de divulgação: quem faz o quê, tempo de leitura e conferência | Pedido do Alisson, depois de divulgar um app |
 | 1.11 | 29/12/2026 | Favicon próprio e título da aba entram na definição de pronto, no checklist de publicação e no modelo de `AGENTS.md`, que o Codex lê | O Claude e o Codex esqueciam em todo projeto |
 | 1.10 | 29/12/2026 | Guia novo do Cloudflare Pages em `14-CONSULTA`, ao lado do da Vercel. A IA sempre pergunta ao Alisson qual hospedagem usar | Pedido do Alisson, depois de publicar um sistema de loja |
