@@ -11,6 +11,7 @@ Guias para casos específicos. Não leia a pasta inteira.
 | Rodar e conferir automação do GitHub (Actions) | [GITHUB-ACTIONS.md](GITHUB-ACTIONS.md) |
 | Criar ou mudar script do Google sem o Alisson copiar e colar | [GOOGLE-APPS-SCRIPT.md](GOOGLE-APPS-SCRIPT.md) |
 | Sistema financeiro: ler comprovante e lançar pelo Compartilhar do celular | [SISTEMAS-FINANCEIROS.md](SISTEMAS-FINANCEIROS.md) |
+| Criar arte ou vídeo curto para divulgar algo | [ARTES-E-VIDEOS.md](ARTES-E-VIDEOS.md) |
 | Várias tarefas ou trabalho sem o Alisson | [FILA-E-TAREFAS.md](FILA-E-TAREFAS.md) |
 | Ajustes pedidos por cliente | [PEDIDOS-DO-CLIENTE.md](PEDIDOS-DO-CLIENTE.md) |
 | IA parou, pulou tarefa ou ficou sem limite | [EXECUTOR-TRAVOU.md](EXECUTOR-TRAVOU.md) |
