@@ -44,7 +44,7 @@ Se a pergunta 3 não tiver resposta, a próxima tarefa é pesquisar.
 - [ ] Nenhum `[a confirmar]` ou dado de exemplo visível.
 - [ ] Textos, links, formulários e botões conferidos no endereço publicado.
 - [ ] Celular de verdade testado.
-- [ ] Título, descrição e imagem de compartilhamento corretos.
+- [ ] Favicon próprio, ícone para a tela de início do celular, título, descrição e imagem de compartilhamento corretos.
 - [ ] `noindex` retirado, se a página deve aparecer no Google.
 - [ ] Hospedagem permite o uso: comercial ou pessoal.
 - [ ] Contas e domínio no nome de quem é dono, registrados no HANDOFF.

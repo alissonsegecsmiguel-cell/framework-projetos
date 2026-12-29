@@ -47,6 +47,7 @@
 1. [build e verificação] sem erro.
 2. Telas em 1440, 1024, 760 e 390 px.
 3. Vazio, erro e valor extremo.
+4. Favicon próprio e título certo na aba.
 
 ## Diferenças em relação ao framework
 

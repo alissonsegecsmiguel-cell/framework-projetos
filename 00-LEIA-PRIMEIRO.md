@@ -1,6 +1,6 @@
 # Framework de projetos do Alisson
 
-Versão 1.10, de 29/12/2026. Vale para páginas, sites, sistemas, apps, dashboards e documentos feitos com IA.
+Versão 1.11, de 29/12/2026. Vale para páginas, sites, sistemas, apps, dashboards e documentos feitos com IA.
 
 **Todo projeto começa por este arquivo.** Ele resume cada parte e diz o que ler em cada situação. Leia só o que a tarefa pede: abrir tudo gasta limite à toa.
 

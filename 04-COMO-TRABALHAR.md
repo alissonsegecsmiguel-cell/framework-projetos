@@ -17,6 +17,7 @@ As seções abaixo descrevem o caminho completo. Em pedido pequeno, use só o qu
 - [ ] O critério de aceite foi conferido item por item.
 - [ ] Testado em 1440, 1024, 760 e 390 px, quando há tela.
 - [ ] Usa só o design system do projeto.
+- [ ] Primeira tela no ar já tem favicon próprio, que lembra o projeto, e título certo na aba. Conferido em 16 px, em aba clara e escura. Sem ícone vazio nem o padrão da ferramenta.
 - [ ] Estados vazio, carregando, erro e valor extremo funcionam.
 - [ ] `HANDOFF.md` atualizado e enviado com o código.
 - [ ] Tarefa média ou grande: medição fechada e `docs/MEDIDAS.csv` no commit.
