@@ -22,6 +22,7 @@ Write-Host '   P  Abrir a pasta projetos claude no VS Code'
 Write-Host '   E  Abrir a pasta projetos claude no Explorador de Arquivos'
 Write-Host '   Q  Abrir o Quick Share (enviar e receber do celular)'
 Write-Host '   A  Abrir o Acervo intelectual'
+Write-Host '   G  Abrir o Gather'
 for ($i = 0; $i -lt $projetos.Count; $i++) { Write-Host ('  {0,2}  {1}' -f ($i + 1), $projetos[$i].Name) }
 Write-Host ''
 
@@ -42,6 +43,12 @@ while (-not $geral -and ($numero -lt 0 -or $numero -gt $projetos.Count)) {
     if (Test-Path -LiteralPath $acervo) { Start-Process -FilePath $acervo -WorkingDirectory (Split-Path $acervo -Parent); exit 0 }
     Write-Host '  Não encontrei o Acervo intelectual neste computador.'
     continue
+  }
+  if ($texto.Trim() -eq 'G') {
+    $app = Get-StartApps | Where-Object { $_.Name -like 'Gather*' } | Select-Object -First 1
+    if ($app) { Start-Process -FilePath explorer.exe -ArgumentList ('shell:AppsFolder\' + $app.AppID) }
+    else { Start-Process -FilePath explorer.exe -ArgumentList '"https://app.gather.town"' }
+    exit 0
   }
   if ($texto.Trim() -eq 'P') { $geral = $true; break }
   if (-not [int]::TryParse($texto.Trim(), [ref]$numero)) { $numero = -1 }
