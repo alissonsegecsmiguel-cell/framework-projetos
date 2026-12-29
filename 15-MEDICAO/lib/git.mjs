@@ -135,7 +135,7 @@ export async function linhasTarefa(projeto, base, final, anteriores) {
       }
     }
     const linhas = rows.filter(r => !excluded.has(r.file) && !excluded.has(r.antigo)).reduce((n, r) => n + Math.max(r.adicionadas, r.removidas), 0);
-    return { linhas, tamanho: linhas <= 100 ? 'pequena' : linhas <= 600 ? 'média' : 'grande', motivo: '' };
+    return { linhas, tamanho: linhas <= 100 ? 'pequena' : linhas <= 600 ? 'média' : linhas <= 1500 ? 'grande' : 'muito grande', motivo: '' };
   } catch { return { linhas: '', tamanho: '', motivo: 'Diferenças do Git indisponíveis.' }; }
 }
 async function commitDaLinha(projeto, row) {

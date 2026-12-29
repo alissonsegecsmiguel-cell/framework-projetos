@@ -28,11 +28,19 @@ node 15-MEDICAO/medir.mjs relatorio --arquivo "../medidas-passadas.csv" --projet
 
 Para um CSV fora de `docs`, use `--projeto` junto de `--arquivo`: o relatório usa esse nome e o Git desse projeto para recalcular o retrabalho. Sem essa opção, tenta deduzir o projeto pelo caminho `<projeto>/docs`. O relatório é só leitura, mostra inteiros com separador de milhar e informa quantas tarefas entraram em cada mediana. A espera de sete dias para avaliar retrabalho aparece em uma linha, separada dos campos que não deram para medir.
 
+Nos grupos por tamanho e projeto, cada medida aparece em sua linha. “Tokens novos + saída por 100 linhas” é o consumo de cada tarefa dividido pelas linhas e multiplicado por 100; o grupo mostra a mediana desses valores. Entram apenas tarefas com linhas maiores que zero e tokens novos e de saída conhecidos nas duas IAs. Os tokens reaproveitados ficam fora dessa conta.
+
+“Parte de cada IA” mostra o percentual do Claude e do Codex sobre a soma dos tokens novos + saída das tarefas com esses quatro campos conhecidos, mesmo que as linhas não estejam medidas. Os percentuais são arredondados juntos para somar 100. Consumo total zero fica como “sem medida”. “Por tarefa” apresenta somente essas duas medidas para cada tarefa; campos vazios continuam desconhecidos.
+
 Padrões: registros em `~/.claude` e `~/.codex`; estado em `15-MEDICAO/.estado`. Para testes ou outra instalação, configure `MEDICAO_CLAUDE_HOME`, `MEDICAO_CODEX_HOME` e `MEDICAO_ESTADO`. Essas pastas de registros são apenas lidas. O estado guarda metadados, hashes, arquivos já alterados e vínculos de trabalhos já vistos, inclusive quando o plugin os apaga depois. Trabalhos apagados antes da primeira leitura podem deixar consumo sem atribuição. Consumo sem vínculo com o projeto e aberto na pasta-mãe fica desconhecido.
 
 O Git é usado só para leitura. Linhas e tamanho incluem código e documentos `.md`, `.mdx` e `.txt`. Correções e retrabalho consideram somente código. Locks, saídas de compilação, arquivos gerados identificáveis, binários, dados e `docs/MEDIDAS.csv` ficam fora. SQL de migração e código em pastas `data` ou `dados` entram. Sem Git ou com alterações anteriores modificadas novamente, linhas e tamanho ficam vazios. Isso vale também para documentos. Arquivos de código são reconhecidos por extensão ou nome conhecido.
 
+Tamanhos: pequena até 100 linhas; média de 101 a 600; grande de 601 a 1.500; muito grande acima de 1.500. No relatório, tarefas antigas registradas como grandes acima de 1.500 linhas aparecem como muito grandes; o CSV continua intacto.
+
 Para ler menos, arquivos de registros com modificação anterior ao início da janela, com folga de um minuto, são pulados. Só linhas com os campos necessários são interpretadas como JSON. A busca da última pergunta humana ainda não tem uma janela conhecida e preserva perguntas antigas. Os objetos de arquivos no Git são lidos em lote.
+
+O Claude pode registrar a mesma resposta com consumo parcial várias vezes. Para cada `message.id`, a ferramenta guarda o maior valor de entrada, criação de cache, leitura de cache e saída encontrado dentro da janela da tarefa, inclusive entre arquivos e sessões. Soma esses valores ao terminar a leitura. Assim, saídas 3, 3 e 619 contam 619. O Claude Code não grava junto das respostas parte do consumo interno, provavelmente a do resumo automático de conversa longa. Por isso o total do Claude é um piso: nas conversas comparadas com o total do próprio programa, a saída ficou de 0 a 14% abaixo.
 
 `refeita` acompanha as linhas atribuídas à tarefa por `git blame -w`, seguindo renomeação. Metade alterada já marca “sim”; “não” exige sete dias. A tarefa precisa estar em um commit que inclua seu id no CSV, ou ter `commit` preenchido por `medir`. O relatório recalcula sem gravar. O fechamento também resolve linhas antigas quando já há evidência.
 

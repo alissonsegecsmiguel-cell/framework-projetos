@@ -25,8 +25,36 @@ const reuso = row => somar(row, ['claude_reaproveitados', 'codex_reaproveitados'
 const inteiro = n => Math.round(n).toLocaleString('pt-BR');
 const quantidade = n => `${inteiro(n)} ${n === 1 ? 'tarefa' : 'tarefas'}`;
 const formatar = m => `${m.valor === null ? 'sem medida' : inteiro(m.valor)} (${quantidade(m.n)})`;
+function por100Linhas(row) {
+  const linhas = numero(row.linhas), tokens = custo(row);
+  return linhas !== null && linhas > 0 && tokens !== null ? tokens / linhas * 100 : null;
+}
+function parteDasIAs(rows) {
+  let claude = 0, codex = 0, n = 0;
+  for (const row of rows) {
+    if (custo(row) === null) continue;
+    claude += somar(row, ['claude_novos', 'claude_saida']);
+    codex += somar(row, ['codex_novos', 'codex_saida']);
+    n++;
+  }
+  const total = claude + codex;
+  const percentualClaude = total > 0 ? Math.round(claude / total * 100) : null;
+  return { claude: percentualClaude, codex: percentualClaude === null ? null : 100 - percentualClaude, n };
+}
+function formatarParte(parte, mostrarQuantidade = true) {
+  const valor = parte.claude === null ? `sem medida${parte.n ? ': consumo total zero' : ''}` : `Claude ${inteiro(parte.claude)}%; Codex ${inteiro(parte.codex)}%`;
+  return valor + (mostrarQuantidade ? ` (${quantidade(parte.n)})` : '');
+}
 function grupo(label, rows) {
-  return `${label}: tokens novos + saída ${formatar(mediana(rows.map(custo)))}; tokens reaproveitados ${formatar(mediana(rows.map(reuso)))}; tempo em minutos ${formatar(mediana(rows.map(r => numero(r.tempo_min))))}; rodadas do Codex ${formatar(mediana(rows.map(r => numero(r.rodadas_codex))))}.`;
+  return [
+    `${label}:`,
+    `  mediana de tokens novos + saída: ${formatar(mediana(rows.map(custo)))}`,
+    `  mediana de tokens reaproveitados: ${formatar(mediana(rows.map(reuso)))}`,
+    `  mediana do tempo em minutos: ${formatar(mediana(rows.map(r => numero(r.tempo_min))))}`,
+    `  mediana de rodadas do Codex: ${formatar(mediana(rows.map(r => numero(r.rodadas_codex))))}`,
+    `  mediana de tokens novos + saída por 100 linhas: ${formatar(mediana(rows.map(por100Linhas)))}`,
+    `  parte de cada IA: ${formatarParte(parteDasIAs(rows))}`,
+  ].join('\n');
 }
 const rotulos = {
   tamanho: 'tamanho da tarefa', linhas: 'linhas alteradas', tempo_min: 'tempo em minutos', rodadas_codex: 'rodadas do Codex',
@@ -69,17 +97,18 @@ export async function relatorio({ pasta, arquivo, projeto: projetoInformado, ago
     for (const row of rows) {
       const anterior = tarefasConhecidas.find(t => t.id === row.id);
       const r = await refeita(projeto, row, agora, Object.keys(anterior?.anteriores || {}));
-      const atual = { ...row, refeita: r.valor || row.refeita };
+      const tamanho = row.tamanho === 'grande' && numero(row.linhas) > 1500 ? 'muito grande' : row.tamanho;
+      const atual = { ...row, tamanho, refeita: r.valor || row.refeita };
       const motivo = atual.refeita ? '' : r.motivo;
       tarefas.push({ row: atual, projeto: path.basename(projeto), motivo, espera: !atual.refeita && motivo === 'Aguardando sete dias.' });
     }
   }
-  const out = [`Tarefas: ${inteiro(tarefas.length)}.`, 'Tokens novos + saída somam os tokens novos e de resposta do Claude e do Codex; os reaproveitados ficam à parte.', 'Medianas por tamanho:'];
-  for (const size of ['pequena', 'média', 'grande', 'sem tamanho']) {
+  const out = [`Tarefas: ${inteiro(tarefas.length)}.`, 'Tokens novos + saída somam os tokens novos e de resposta do Claude e do Codex; os reaproveitados ficam à parte.', 'Mediana é o valor do meio das tarefas com medida, sem contar campos vazios.', 'Por tamanho:'];
+  for (const size of ['pequena', 'média', 'grande', 'muito grande', 'sem tamanho']) {
     const rows = tarefas.filter(t => (t.row.tamanho || 'sem tamanho') === size).map(t => t.row);
     if (rows.length) out.push(grupo(size, rows));
   }
-  out.push('Medianas por projeto:');
+  out.push('Por projeto:');
   for (const p of [...new Set(tarefas.map(t => t.projeto))].sort()) out.push(grupo(p, tarefas.filter(t => t.projeto === p).map(t => t.row)));
   const estados = ['passaram de primeira', 'não passaram', 'aguardam 7 dias', 'não dá para saber'];
   for (const e of estados) {
@@ -91,6 +120,13 @@ export async function relatorio({ pasta, arquivo, projeto: projetoInformado, ago
   const caras = tarefas.filter(t => custo(t.row) !== null).sort((a, b) => custo(b.row) - custo(a.row)).slice(0, 3);
   for (const t of caras) out.push(`${t.projeto} / ${t.row.tarefa}: ${inteiro(custo(t.row))}.`);
   if (!caras.length) out.push('Sem consumo completo para comparar.');
+  out.push('Por tarefa:');
+  for (const t of tarefas) {
+    const normalizado = por100Linhas(t.row);
+    out.push(`${t.projeto} / ${t.row.tarefa}:`);
+    out.push(`  tokens novos + saída por 100 linhas: ${normalizado === null ? 'sem medida' : inteiro(normalizado)}`);
+    out.push(`  parte de cada IA: ${formatarParte(parteDasIAs([t.row]), false)}`);
+  }
   out.push('O que não deu para medir:');
   let faltam = false;
   for (const t of tarefas) {

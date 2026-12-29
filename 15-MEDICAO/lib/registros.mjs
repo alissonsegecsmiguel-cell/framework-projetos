@@ -38,8 +38,8 @@ export async function claude(home, tarefa, sobreposta) {
   if (sobreposta) return { ...vazio, motivo: 'Sessão Claude com tarefas sobrepostas.' };
   const lista = await arquivosClaude(home, tarefa.sessoes);
   if (!lista.legivel) return { ...vazio, motivo: 'Registros Claude indisponíveis.' };
-  const encontrados = new Set(), consumidos = new Set(), vistos = new Set();
-  let novos = 0, reaproveitados = 0, saida = 0, invalido = false;
+  const encontrados = new Set(), consumidos = new Set(), respostas = new Map();
+  let invalido = false;
   for (const file of lista.files) {
     const sessao = sessaoNoCaminho(home, file, tarefa.sessoes);
     if (path.basename(file) === `${sessao}.jsonl`) encontrados.add(sessao);
@@ -51,13 +51,14 @@ export async function claude(home, tarefa, sobreposta) {
         const u = consumo(r.message?.usage, ['input_tokens', 'cache_creation_input_tokens', 'cache_read_input_tokens', 'output_tokens']);
         if (!u) { invalido = true; return; }
         consumidos.add(sessao);
-        if (vistos.has(id)) return;
-        vistos.add(id);
-        novos += u[0] + u[1]; reaproveitados += u[2]; saida += u[3];
+        const anterior = respostas.get(id);
+        respostas.set(id, anterior ? u.map((valor, i) => Math.max(valor, anterior[i])) : u);
       }, { desde: tarefa.inicio, aceitar: line => line.includes('"assistant"') && line.includes('"usage"') });
     } catch { invalido = true; }
   }
   if (invalido || tarefa.sessoes.some(s => !encontrados.has(s) || !consumidos.has(s))) return { ...vazio, motivo: 'Sessão Claude sem registro ou consumo completo.' };
+  let novos = 0, reaproveitados = 0, saida = 0;
+  for (const u of respostas.values()) { novos += u[0] + u[1]; reaproveitados += u[2]; saida += u[3]; }
   return { novos, reaproveitados, saida, motivo: '' };
 }
 export async function trabalhos(home) {

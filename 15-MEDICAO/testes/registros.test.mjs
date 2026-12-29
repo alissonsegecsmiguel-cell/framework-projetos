@@ -10,6 +10,48 @@ import { mediana, primeira, relatorio } from '../lib/relatorio.mjs';
 import { dia, hora, gravar, jsonl, g, commit, projeto, fixture, humano, resposta, claudeFile, job, uso, rollout, iniciar, fechar, hashes } from './apoio.mjs';
 import { claude, codex, ultimaPergunta } from '../lib/registros.mjs';
 
+for (const saidas of [[3, 3, 619], [3, 619, 3]]) {
+  test(`Claude conserva a maior saída por resposta na ordem ${saidas.join(', ')}`, async t => {
+    const f = await fixture(t);
+    const rows = saidas.map((saida, i) => {
+      const r = resposta('mesma-resposta', i + 1);
+      r.message.usage.output_tokens = saida;
+      return r;
+    });
+    await jsonl(claudeFile(f), [humano(), ...rows]);
+    const c = await claude(f.ch, { sessoes: ['sessao-a'], inicio: hora(0), fim: hora(20) }, false);
+    assert.equal(c.saida, 619); assert.equal(c.novos, 12); assert.equal(c.reaproveitados, 3);
+  });
+}
+
+test('Claude combina máximos de campos em linhas, arquivos e sessões diferentes antes de somar', async t => {
+  const f = await fixture(t);
+  const r = (seconds, campos) => {
+    const row = resposta('compartilhada', seconds);
+    Object.assign(row.message.usage, campos);
+    return row;
+  };
+  await jsonl(claudeFile(f), [humano(), r(1, { input_tokens: 30, cache_creation_input_tokens: 2, cache_read_input_tokens: 3, output_tokens: 3 })]);
+  await jsonl(claudeFile(f, 'sessao-b'), [r(2, { input_tokens: 10, cache_creation_input_tokens: 20, cache_read_input_tokens: 7, output_tokens: 3 })]);
+  await jsonl(path.join(f.ch, 'projects/pasta-ficticia/sessao-a/subagents/agent-ficticio.jsonl'), [r(3, { input_tokens: 15, cache_creation_input_tokens: 5, cache_read_input_tokens: 70, output_tokens: 619 }), resposta('outra-resposta', 4, 1)]);
+  const antes = await hashes(f.ch);
+  const c = await claude(f.ch, { sessoes: ['sessao-a', 'sessao-b'], inicio: hora(0), fim: hora(20) }, false);
+  assert.equal(c.novos, 53); assert.equal(c.reaproveitados, 73); assert.equal(c.saida, 623);
+  assert.deepEqual(await hashes(f.ch), antes);
+});
+
+test('Claude ignora máximos anteriores e posteriores à janela da tarefa', async t => {
+  const f = await fixture(t);
+  const maior = seconds => {
+    const row = resposta('mesma-resposta', seconds);
+    row.message.usage = { input_tokens: 9999, cache_creation_input_tokens: 9999, cache_read_input_tokens: 9999, output_tokens: 9999 };
+    return row;
+  };
+  await jsonl(claudeFile(f), [humano(), maior(-1), resposta('mesma-resposta', 5), maior(21)]);
+  const c = await claude(f.ch, { sessoes: ['sessao-a'], inicio: hora(0), fim: hora(20) }, false);
+  assert.equal(c.novos, 12); assert.equal(c.reaproveitados, 3); assert.equal(c.saida, 4);
+});
+
 test('seleção de linhas evita JSON.parse de conteúdo irrelevante e mantém as somas', async t => {
   const f = await fixture(t);
   await jsonl(claudeFile(f), [humano(), resposta('a', 5), { type: 'user', origin: { kind: 'tool' } }, { type: 'assistant', message: { content: 'Sem consumo.' } }, { type: 'ignorado', texto: 'conteúdo fictício' }]);
