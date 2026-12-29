@@ -40,6 +40,7 @@
 
 - Arquivo por arquivo, nunca `git add .`. Sem force push.
 - Atualize o `HANDOFF.md` antes do commit e envie no mesmo push, na `main`.
+- Tarefa média ou grande: feche a medição antes do commit (parte 13, "Medir").
 
 ## Testes antes do commit
 

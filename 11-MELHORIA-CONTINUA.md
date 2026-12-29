@@ -76,6 +76,7 @@ Se as tarefas refeitas não diminuírem de um projeto para o outro, o framework 
 
 | Versão | Data | Mudança | Origem |
 |---|---|---|---|
+| 1.9 | 29/12/2026 | Medição de tokens, tempo e retrabalho por tarefa, feita por script em `15-MEDICAO`, sem IA; só informa até 10 tarefas reais. GitHub Actions saiu da parte 13 para `14-CONSULTA` | Pedido do Alisson, testado em 8 tarefas já prontas |
 | 1.8 | 28/12/2026 | Geral: ensaio numa cópia antes de mudar planilha em uso, busca de dado real antes do commit e conferência de teste antigo alterado. Só para sistema financeiro: guia novo com leitura grátis de comprovante e Compartilhar no Android e no iPhone | Projeto financeiro pessoal, aprovado pelo Alisson |
 | 1.7 | 26/12/2026 | Novo guia em `14-CONSULTA`: o Claude altera e confere o Google Apps Script sozinho, pelo `clasp` | Pedido do Alisson, depois de funcionar no projeto financeiro pessoal |
 | 1.6 | 25/12/2026 | Limite claro do que vai para o Codex, na parte 13 e no `CLAUDE.md` da pasta de projetos, que carrega em toda conversa | O Claude Code fazia código que era do Codex |

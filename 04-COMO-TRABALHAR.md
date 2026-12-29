@@ -19,6 +19,7 @@ As seções abaixo descrevem o caminho completo. Em pedido pequeno, use só o qu
 - [ ] Usa só o design system do projeto.
 - [ ] Estados vazio, carregando, erro e valor extremo funcionam.
 - [ ] `HANDOFF.md` atualizado e enviado com o código.
+- [ ] Tarefa média ou grande: medição fechada e `docs/MEDIDAS.csv` no commit.
 - [ ] O que não foi testado está escrito.
 - [ ] O Alisson recebeu de 3 a 6 passos para testar.
 

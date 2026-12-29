@@ -1,6 +1,6 @@
 # Framework de projetos do Alisson
 
-Versão 1.8, de 28/12/2026. Vale para páginas, sites, sistemas, apps, dashboards e documentos feitos com IA.
+Versão 1.9, de 29/12/2026. Vale para páginas, sites, sistemas, apps, dashboards e documentos feitos com IA.
 
 **Todo projeto começa por este arquivo.** Ele resume cada parte e diz o que ler em cada situação. Leia só o que a tarefa pede: abrir tudo gasta limite à toa.
 
@@ -30,6 +30,7 @@ Versão 1.8, de 28/12/2026. Vale para páginas, sites, sistemas, apps, dashboard
 | [12-MODELOS](12-MODELOS/00-LEIA-PRIMEIRO.md) | Arquivos prontos para copiar e prompts prontos para colar. |
 | [13-COMO-CONDUZIR.md](13-COMO-CONDUZIR.md) | **Sempre.** Como o Claude Code planeja, conversa, repassa ao Codex e entrega. O que fazer quando o Alisson diz "leia essa pasta". |
 | [14-CONSULTA](14-CONSULTA/00-LEIA-PRIMEIRO.md) | Guias para casos específicos: Supabase, Vercel, sistemas financeiros, fila de tarefas, pedidos de cliente, plugin do Codex, IA que travou. **Só quando o caso aparecer.** |
+| [15-MEDICAO](15-MEDICAO/LEIA-ME.md) | Mede tokens, tempo e retrabalho por tarefa. Para ver: `node 15-MEDICAO/medir.mjs relatorio`. |
 
 ## O que ler
 

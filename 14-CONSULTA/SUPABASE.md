@@ -29,7 +29,7 @@ Aprendido no app da Igreja Kemuel. Vale para qualquer projeto com Supabase, Verc
 - **Segredo de um projeto para outro sem passar pelo chat.** Quando as chaves já existem no `.env.local` de outro projeto, o Alisson roda no PowerShell dele um comando que filtra só as linhas necessárias para um arquivo temporário, envia (ex.: `npx supabase secrets set --env-file`) e apaga o temporário. O Claude confere os **nomes** no arquivo de origem sem ler os valores.
 - Segredos de Edge Functions (URLs e chaves de planilhas, APIs) ficam só nos segredos da função, nunca com prefixo de navegador. Chamar uma API com chave direto do navegador expõe a chave.
 - Variáveis novas na Vercel só valem depois de um novo deploy.
-- Segredos do GitHub Actions (backup, banco ativo) têm os nomes exatos escritos na tarefa. Nome errado ou faltando foi a primeira falha do backup da Kemuel. Rodar e conferir os workflows fica com o Claude, pela ferramenta do GitHub ("GitHub Actions pelo próprio Claude" em [13-COMO-CONDUZIR.md](../13-COMO-CONDUZIR.md)).
+- Segredos do GitHub Actions (backup, banco ativo) têm os nomes exatos escritos na tarefa. Nome errado ou faltando foi a primeira falha do backup da Kemuel. Rodar e conferir os workflows fica com o Claude, pela ferramenta do GitHub ([GITHUB-ACTIONS.md](GITHUB-ACTIONS.md)).
 
 ### Banco
 - **RLS em toda tabela**, com permissões explícitas e nada liberado para quem não fez login, a não ser o que a tarefa disser.
