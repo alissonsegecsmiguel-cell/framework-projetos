@@ -36,7 +36,7 @@ Versão 1.9, de 29/12/2026. Vale para páginas, sites, sistemas, apps, dashboard
 
 | Trabalho | Leia |
 |---|---|
-| Projeto novo | 13, 01, 03, 05 e o prompt de início |
+| Projeto novo | 13, 14 "Projeto novo", 01, 03, 05 e o prompt de início |
 | Página ou site | 07 |
 | Tela de sistema ou app | 08; e 07 se mexer no design system |
 | Tabela, login, permissão ou integração | 06 e 09 |

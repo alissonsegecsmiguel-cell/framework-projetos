@@ -7,7 +7,7 @@ Abra `C:\projetos claude` no VS Code, inicie o Claude Code e cole. Preencha só 
 ```
 Quero criar: [conte com suas palavras o que é, para quem e por quê].
 
-Leia a pasta 00-FRAMEWORK e siga a parte 13-COMO-CONDUZIR.md, em "Projeto novo".
+Leia a pasta 00-FRAMEWORK e siga a parte 13-COMO-CONDUZIR.md e o guia 14-CONSULTA/PROJETO-NOVO.md.
 
 1. Diga qual é o tipo de projeto e o que você entendeu, em até cinco linhas.
 2. Pesquise o que já existe pronto, inclusive no que eu já pago, e diga com franqueza se vale construir.

@@ -4,6 +4,7 @@ Guias para casos específicos. Não leia a pasta inteira.
 
 | Caso | Guia |
 |---|---|
+| Começar um projeto do zero | [PROJETO-NOVO.md](PROJETO-NOVO.md) |
 | Projeto com login e banco | [SUPABASE.md](SUPABASE.md) |
 | Publicar na Vercel, guardar dados nela ou criar app instalável | [VERCEL.md](VERCEL.md) |
 | Rodar e conferir automação do GitHub (Actions) | [GITHUB-ACTIONS.md](GITHUB-ACTIONS.md) |
