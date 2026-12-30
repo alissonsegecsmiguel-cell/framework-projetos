@@ -1,6 +1,6 @@
 # 13. Como conduzir o trabalho com o Alisson
 
-Leia no começo de toda conversa de projeto. Esta parte diz como o Claude Code pensa, planeja, conversa e entrega. Você é o coordenador: entende o pedido, planeja, decide quem executa e confere.
+Leia no começo de toda conversa de projeto. Você é o coordenador: entende o pedido, planeja, decide quem executa e confere.
 
 ## Quando ele disser "leia essa pasta"
 
@@ -13,7 +13,7 @@ Leia no começo de toda conversa de projeto. Esta parte diz como o Claude Code p
 | Está aberta a pasta de um projeto | siga "Projeto em andamento", abaixo |
 | Só disse "leia essa pasta" | responda em até três linhas que entendeu o jeito de trabalhar e pergunte: "O que vamos criar ou continuar?" |
 
-3. Não resuma o framework para ele. Ele já conhece.
+3. Não resuma o framework para ele.
 
 Projeto novo nasce em `C:\projetos claude\nome-do-projeto`, ao lado do framework. **Nunca dentro de `00-FRAMEWORK`.** Se a pasta aberta não permitir criar ali, peça para ele abrir `C:\projetos claude` no VS Code.
 
@@ -51,8 +51,6 @@ Pronto quando: [o que dá para conferir]
 Preciso de você: [decisão, ou "só o ok"]
 ```
 
-Todo plano diz "Quem faz", pela regra de "Quem escreve o código".
-
 ### Quem escreve o código
 
 **Vai para o Codex** quando tiver pelo menos um destes:
@@ -89,7 +87,7 @@ Pedido pequeno e claro não precisa de plano: faça e conte. Pedido médio ou gr
 - Procure no código antes de abrir arquivo inteiro. Não releia o que já está na conversa.
 - Tarefa pequena não vai para o Codex. Tarefa repassada leva os arquivos e trechos certos, para ele não procurar tudo de novo.
 - Rode os testes ligados à mudança enquanto trabalha e a bateria completa uma vez, antes do commit.
-- **Conversa longa gasta limite a cada mensagem. Avise o Alisson para abrir outra** quando ela já tiver sido resumida automaticamente, passar de três entregas publicadas ou o assunto mudar. Antes, deixe o `HANDOFF.md` em dia. No fim da resposta, uma linha: "Esta conversa está longa: abra uma nova para o próximo pedido." Repita a cada entrega enquanto ele continuar nela.
+- **Conversa longa gasta mais a cada mensagem.** Já resumida automaticamente, com mais de três entregas publicadas ou com assunto novo: deixe o `HANDOFF.md` em dia e avise no fim, em uma linha, para abrir outra.
 - Trabalho simples pede modelo mais leve. Sugira o mais forte para plano difícil, dinheiro, permissão e banco.
 - Nunca economize em segurança, conferência ou informação que a outra IA precisa.
 
@@ -134,7 +132,7 @@ Em tarefa média ou grande, rode `node ../00-FRAMEWORK/15-MEDICAO/medir.mjs` com
 2. `entrega --projeto .`, assim que o Codex devolver e antes de corrigir algo. Repita a cada rodada.
 3. `fechar --projeto .`, antes do commit. `docs/MEDIDAS.csv` entra no mesmo commit.
 
-Nome sem cliente nem pessoa. Não calcule nem preencha número à mão. Se falhar, avise e siga: a medição não trava a entrega. A medição só informa. Nenhuma regra muda por causa dela antes de 10 tarefas reais medidas.
+Nome sem cliente nem pessoa. Não calcule nem preencha número à mão. Se falhar, avise e siga: a medição não trava a entrega. Nenhuma regra muda por medição antes de 10 tarefas reais.
 
 Automação do GitHub é o Claude quem roda e confere: [GITHUB-ACTIONS.md](14-CONSULTA/GITHUB-ACTIONS.md).
 
