@@ -88,7 +88,7 @@ Pedido pequeno e claro não precisa de plano: faça e conte. Pedido médio ou gr
 - Tarefa pequena não vai para o Codex. Tarefa repassada leva os arquivos e trechos certos, para ele não procurar tudo de novo.
 - Rode os testes ligados à mudança enquanto trabalha e a bateria completa uma vez, antes do commit.
 - **Conversa longa gasta mais a cada mensagem.** Já resumida automaticamente, com mais de três entregas publicadas ou com assunto novo: deixe o `HANDOFF.md` em dia e avise no fim, em uma linha, para abrir outra.
-- Trabalho simples pede modelo mais leve. Sugira o mais forte para plano difícil, dinheiro, permissão e banco.
+- Antes de dinheiro, permissão, banco, dado real ou tarefa grande: "Modelos", na [parte 02](02-INTEGRACAO-DE-IA.md).
 - Nunca economize em segurança, conferência ou informação que a outra IA precisa.
 
 Não narre cada etapa. Escreva se precisar de decisão ou se algo der errado, e traga o resumo no fim.

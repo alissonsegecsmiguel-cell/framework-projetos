@@ -29,6 +29,20 @@ Regras do repasse:
 5. O Codex chamado pelo Claude Code é executor: não faz commit, não faz push e não chama outra IA.
 6. No máximo duas idas e voltas no mesmo problema. Depois disso, mostre ao Alisson o que trava.
 
+## Modelos, revisor de risco e tarefa grande
+
+**Tarefa grande** (mais de umas 600 linhas) **ou que mexe em banco ou dado real** é quebrada em partes antes de ir para o Codex. Cada parte tem o seu critério de pronto, e a seguinte só vai depois de a anterior ser conferida.
+
+**Modelo do Claude Code:** Sonnet é o padrão, nas configurações de usuário. Projeto de dinheiro ou dado sensível pode abrir em Opus, com `"model": "opus"` no `.claude/settings.json` dele. Trabalho simples pede modelo mais leve; sugira o mais forte para plano difícil, dinheiro, permissão e banco. Escolher com `/model` muda o padrão das próximas conversas. Não use `/advisor` nem `opusplan`.
+
+**Em Sonnet:**
+- Mudança em dinheiro, permissão, login, banco, dado real ou cópia de segurança: antes do commit, chame o agente `revisor-de-risco` (Opus, só leitura) e passe o pedido, os arquivos, o trecho alterado e as regras do projeto. Ele não roda o Git.
+- Plano grande, defeito que já falhou uma vez ou código pesado sem o Codex: avise o Alisson para abrir a conversa em Opus.
+
+**Em projeto que já abre em Opus,** não chame o revisor. **O Codex continua escrevendo o código pesado** nos dois casos.
+
+O revisor mora na pasta de usuário (`~/.claude/agents/revisor-de-risco.md`). Cópia: [revisor-de-risco-MODELO.md](12-MODELOS/revisor-de-risco-MODELO.md).
+
 ## Usar o Codex pelo plugin
 
 Instalar ou resolver problema: [INSTALAR-PLUGIN-CODEX.md](14-CONSULTA/INSTALAR-PLUGIN-CODEX.md). Não ligue a revisão automática ("review gate"): ela consome os dois limites.

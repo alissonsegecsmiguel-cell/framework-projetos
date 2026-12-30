@@ -76,6 +76,7 @@ Se as tarefas refeitas não diminuírem de um projeto para o outro, o framework 
 
 | Versão | Data | Mudança | Origem |
 |---|---|---|---|
+| 1.15 | 30/12/2026 | Sonnet como padrão, `revisor-de-risco` em Opus, tarefa grande quebrada em partes (parte 02) e o medidor registrando modelo e raciocínio | Em 15 tarefas medidas, 41 das 45 correções vieram de 6 tarefas difíceis ou grandes |
 | 1.14 | 30/12/2026 | A IA avisa quando a conversa fica longa e pede para abrir outra, com critério: já resumida, mais de três entregas ou assunto novo. Também no `CLAUDE.md` da pasta de projetos | Pedido do Alisson, depois de uma conversa longa no Atalhos |
 | 1.13 | 29/12/2026 | O guia de artes e vídeos ganhou a parte de som: música livre, trecho certo, sons discretos e volume | Pedido do Alisson, depois do vídeo com música |
 | 1.12 | 29/12/2026 | Guia novo em `14-CONSULTA` para arte e vídeo curto de divulgação: quem faz o quê, tempo de leitura e conferência | Pedido do Alisson, depois de divulgar um app |

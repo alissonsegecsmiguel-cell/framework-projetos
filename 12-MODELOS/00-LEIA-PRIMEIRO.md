@@ -18,4 +18,5 @@ Os modelos têm "-MODELO" no nome para nenhuma IA confundir com as regras do pro
 | [BANCO-MODELO.md](BANCO-MODELO.md) | Desenho do banco |
 | [FILA-MODELO.md](FILA-MODELO.md) e [TAREFA-MODELO.md](TAREFA-MODELO.md) | Fila de tarefas |
 | [ABRIR-PROJETO.ps1](ABRIR-PROJETO.ps1) | Usado pelo atalho `C:\projetos claude\ABRIR-PROJETO.bat`: iniciador do dia a dia. Abre programas, os links do Atalhos e os projetos no VS Code com o Claude Code |
+| [revisor-de-risco-MODELO.md](revisor-de-risco-MODELO.md) | Cópia do agente que revisa mudança de risco. Vai para `~/.claude/agents/revisor-de-risco.md` |
 | [GITIGNORE-MODELO.txt](GITIGNORE-MODELO.txt) | O que fica fora do Git |
