@@ -17,5 +17,5 @@ Os modelos têm "-MODELO" no nome para nenhuma IA confundir com as regras do pro
 | [HANDOFF-MODELO.md](HANDOFF-MODELO.md) | Memória do projeto |
 | [BANCO-MODELO.md](BANCO-MODELO.md) | Desenho do banco |
 | [FILA-MODELO.md](FILA-MODELO.md) e [TAREFA-MODELO.md](TAREFA-MODELO.md) | Fila de tarefas |
-| [ABRIR-PROJETO.ps1](ABRIR-PROJETO.ps1) | Usado pelo atalho `C:\projetos claude\ABRIR-PROJETO.bat`: escolhe o projeto e abre o VS Code com o Claude Code |
+| [ABRIR-PROJETO.ps1](ABRIR-PROJETO.ps1) | Usado pelo atalho `C:\projetos claude\ABRIR-PROJETO.bat`: iniciador do dia a dia. Abre programas, os links do Atalhos e os projetos no VS Code com o Claude Code |
 | [GITIGNORE-MODELO.txt](GITIGNORE-MODELO.txt) | O que fica fora do Git |
