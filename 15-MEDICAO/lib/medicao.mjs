@@ -31,6 +31,7 @@ export async function medirTarefa(tarefa, contexto) {
     codex_novos: x.novos, codex_reaproveitados: x.reaproveitados, codex_saida: x.saida,
     tempo_min: Math.round((instante(tarefa.fim) - instante(tarefa.inicio)) / 60000),
     rodadas_codex: x.rodadas, correcoes: corrigidos, refeita: '', base: tarefa.base ?? '', commit: tarefa.commit ?? '', observacao: '',
+    claude_modelo: c.modelo, codex_modelo: x.modelo, codex_raciocinio: x.raciocinio,
   };
   const r = await refeita(tarefa.projeto, row, contexto.agora || new Date(), Object.keys(tarefa.anteriores || {}));
   row.refeita = r.valor;

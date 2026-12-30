@@ -98,3 +98,49 @@ test('sem Git deixa linhas e tamanho vazios', async t => {
   assert.equal(r.linhas, ''); assert.equal(r.tamanho, ''); assert.match(r.observacao, /Git indisponível/);
 });
 
+const cabecalhoAntigo = 'id;data;tarefa;tamanho;linhas;claude_novos;claude_reaproveitados;claude_saida;codex_novos;codex_reaproveitados;codex_saida;tempo_min;rodadas_codex;correcoes;refeita;base;commit;observacao';
+function csvAntigo(rows) {
+  const cell = v => `"${String(v ?? '').replaceAll('"', '""')}"`;
+  return '\uFEFF' + [cabecalhoAntigo, ...rows.map(r => cabecalhoAntigo.split(';').map(c => cell(r[c])).join(';'))].join('\r\n') + '\r\n';
+}
+
+test('CSV de 18 colunas lê campos novos vazios e migra no fechamento sem mudar valores antigos', async t => {
+  const f = await fixture(t), file = path.join(f.p, 'docs/MEDIDAS.csv'), base = await g(f.p, ['rev-parse', 'HEAD']);
+  await gravar(path.join(f.p, 'novo.js'), 'export const novo = 1;\n');
+  const final = await commit(f.p, dia(2));
+  const antiga = Object.fromEntries(colunas.map(c => [c, '']));
+  Object.assign(antiga, { id: 'id-antigo', data: '2020-01-02 12:00', tarefa: ' Texto; "fictício" ', tamanho: 'pequena', linhas: '001', claude_novos: '0', codex_saida: '2', tempo_min: '1.50', base, commit: final, observacao: 'Aguardando sete dias.\r\nTexto antigo; "preservado".' });
+  const original = csvAntigo([antiga]);
+  assert.equal(colunas.length, 21); assert.deepEqual(colunas.slice(18), ['claude_modelo', 'codex_modelo', 'codex_raciocinio']);
+  assert.deepEqual(lerCSV(original), [antiga]);
+  await gravar(file, original);
+  assert.deepEqual(await abrirCSV(file), [antiga]); assert.equal(await fs.readFile(file, 'utf8'), original);
+  // O fechamento normalmente preencheria refeita=não; a migração deve preservar o vazio.
+  await executar(['iniciar', '--projeto', f.p, '--nome', 'Tarefa nova'], f.env, new Date(dia(10)));
+  await executar(['fechar', '--projeto', f.p], f.env, new Date(dia(11)));
+  const rows = await abrirCSV(file), texto = await fs.readFile(file, 'utf8');
+  assert.equal(rows.length, 2); assert.deepEqual(rows[0], antiga);
+  assert.equal(texto.split('\r\n')[0], '\uFEFF' + colunas.join(';'));
+  assert.deepEqual(lerCSV(escreverCSV(rows)), rows);
+});
+
+test('CSV recusa cabeçalhos de 19, 20, 22 colunas, renomeados ou reordenados sem gravar', async t => {
+  const f = await fixture(t), file = path.join(f.p, 'docs/MEDIDAS.csv');
+  await iniciar(f);
+  const antigos = cabecalhoAntigo.split(';');
+  const errados = [
+    colunas.slice(0, 19), colunas.slice(0, 20), [...colunas, 'extra'],
+    ['errada', ...colunas.slice(1)], ['data', 'id', ...colunas.slice(2)],
+    ['errada', ...antigos.slice(1)], ['data', 'id', ...antigos.slice(2)],
+    [`"${colunas.join(';')}"`],
+  ];
+  for (const cs of errados) {
+    const original = '\uFEFF' + cs.join(';') + '\r\n' + cs.map(() => 'fictício').join(';') + '\r\n';
+    await gravar(file, original);
+    await assert.rejects(fechar(f), /colunas diferentes/);
+    assert.equal(await fs.readFile(file, 'utf8'), original); assert.equal((await f.state()).tarefas[0].fim, '');
+  }
+  assert.throws(() => lerCSV(cabecalhoAntigo + '\n' + colunas.map(() => 'fictício').join(';')), /colunas diferentes/);
+  assert.throws(() => lerCSV(colunas.join(';') + '\n' + antigos.map(() => 'fictício').join(';')), /colunas diferentes/);
+});
+

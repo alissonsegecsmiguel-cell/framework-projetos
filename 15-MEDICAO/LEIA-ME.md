@@ -17,6 +17,10 @@ Pode continuar em outra conversa. Havendo várias tarefas abertas no projeto, in
 
 O fechamento acrescenta uma linha em `docs/MEDIDAS.csv`, com BOM e separador `;`. A data usa o horário local no formato `AAAA-MM-DD HH:mm`. O tempo é arredondado para minutos inteiros; menos de meio minuto vira zero. O início e o fim do estado continuam em ISO, inclusive ao retomar uma gravação interrompida. Falha na gravação mantém a tarefa aberta. Uma repetição após falha não duplica o id. Campo vazio significa desconhecido; zero significa que foi possível medir e nada foi contado.
 
+As três últimas colunas são `claude_modelo`, `codex_modelo` e `codex_raciocinio`, preenchidas automaticamente pelos registros: `message.model` das respostas `assistant` do Claude, incluindo subagentes, e `payload.model` / `payload.effort` dos `turn_context` do Codex associados ao consumo atribuído à tarefa. O contexto pode ser anterior ao início da tarefa. Valores distintos são unidos por `+`, em ordem alfabética; o Claude ignora vazios e `<synthetic>`. Informação ausente gera aviso em `observacao`, sem apagar tokens; sem rodada nem consumo do Codex, seus campos ficam vazios sem aviso. O formato desses registros não é garantido pelas ferramentas.
+
+CSV antigo com as 18 colunas originais continua legível, com os campos novos vazios. Na próxima gravação, passa a 21 colunas preservando todos os valores antigos; nesse fechamento, as linhas antigas não têm o retrabalho recalculado. Outros cabeçalhos são recusados sem gravar.
+
 Se duas tarefas se sobrepõem no mesmo projeto, compartilham os arquivos: linhas, tamanho e correções ficam vazios no fechamento. Os tokens continuam seguindo as sessões e os trabalhos de cada tarefa.
 
 Para medir uma tarefa passada, escolha os commits e um intervalo ISO com fuso. A saída deve ficar fora do projeto; correções ficam vazias:
@@ -30,7 +34,7 @@ Para um CSV fora de `docs`, use `--projeto` junto de `--arquivo`: o relatório u
 
 Nos grupos por tamanho e projeto, cada medida aparece em sua linha. “Tokens novos + saída por 100 linhas” é o consumo de cada tarefa dividido pelas linhas e multiplicado por 100; o grupo mostra a mediana desses valores. Entram apenas tarefas com linhas maiores que zero e tokens novos e de saída conhecidos nas duas IAs. Os tokens reaproveitados ficam fora dessa conta.
 
-“Parte de cada IA” mostra o percentual do Claude e do Codex sobre a soma dos tokens novos + saída das tarefas com esses quatro campos conhecidos, mesmo que as linhas não estejam medidas. Os percentuais são arredondados juntos para somar 100. Consumo total zero fica como “sem medida”. “Por tarefa” apresenta somente essas duas medidas para cada tarefa; campos vazios continuam desconhecidos.
+“Parte de cada IA” mostra o percentual do Claude e do Codex sobre a soma dos tokens novos + saída das tarefas com esses quatro campos conhecidos, mesmo que as linhas não estejam medidas. Os percentuais são arredondados juntos para somar 100. Consumo total zero fica como “sem medida”. “Por tarefa” apresenta essas duas medidas e os modelos e o raciocínio conhecidos; campos vazios continuam desconhecidos. O relatório lê os dois cabeçalhos sem regravar o CSV.
 
 Padrões: registros em `~/.claude` e `~/.codex`; estado em `15-MEDICAO/.estado`. Para testes ou outra instalação, configure `MEDICAO_CLAUDE_HOME`, `MEDICAO_CODEX_HOME` e `MEDICAO_ESTADO`. Essas pastas de registros são apenas lidas. O estado guarda metadados, hashes, arquivos já alterados e vínculos de trabalhos já vistos, inclusive quando o plugin os apaga depois. Trabalhos apagados antes da primeira leitura podem deixar consumo sem atribuição. Consumo sem vínculo com o projeto e aberto na pasta-mãe fica desconhecido.
 

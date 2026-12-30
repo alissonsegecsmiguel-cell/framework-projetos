@@ -126,6 +126,9 @@ export async function relatorio({ pasta, arquivo, projeto: projetoInformado, ago
     out.push(`${t.projeto} / ${t.row.tarefa}:`);
     out.push(`  tokens novos + saída por 100 linhas: ${normalizado === null ? 'sem medida' : inteiro(normalizado)}`);
     out.push(`  parte de cada IA: ${formatarParte(parteDasIAs([t.row]), false)}`);
+    if (t.row.claude_modelo) out.push(`  modelo do Claude: ${t.row.claude_modelo}`);
+    if (t.row.codex_modelo) out.push(`  modelo do Codex: ${t.row.codex_modelo}`);
+    if (t.row.codex_raciocinio) out.push(`  raciocínio do Codex: ${t.row.codex_raciocinio}`);
   }
   out.push('O que não deu para medir:');
   let faltam = false;

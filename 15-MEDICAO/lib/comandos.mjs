@@ -116,14 +116,16 @@ export async function executar(args, env = process.env, agora = new Date()) {
     const csv = path.join(projeto, 'docs', 'MEDIDAS.csv');
     let fimRegistrado = horario;
     await trava(path.join(estadoDir, 'csv.trava'), async () => {
-      const rows = await abrirCSV(csv);
+      const formato = {};
+      const rows = await abrirCSV(csv, formato);
       const existente = rows.find(r => r.id === t.id);
       if (existente) fimRegistrado = t.fechamentoPendente || (existente.data.includes('T') && Number.isFinite(instante(existente.data)) ? existente.data : horario);
       else {
         t.fechamentoPendente = horario;
         await salvar();
         for (const row of rows) {
-          if (row.refeita) continue;
+          // A migração do cabeçalho preserva todos os valores antigos.
+          if (formato.antigo || row.refeita) continue;
           const anterior = estado.tarefas.find(t => t.id === row.id);
           const r = await refeita(projeto, row, agora, Object.keys(anterior?.anteriores || {}));
           if (r.valor) { row.refeita = r.valor; row.observacao = row.observacao.replaceAll('Aguardando sete dias.', '').replaceAll('Tarefa ainda sem commit final.', '').trim(); }

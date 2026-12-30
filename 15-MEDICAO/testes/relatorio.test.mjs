@@ -137,3 +137,30 @@ test('medianas ignoram vazio, mantêm zero e primeira tentativa respeita desconh
   assert.equal(primeira({ rodadas_codex: '', correcoes: '', refeita: 'sim' }), 'não passaram');
 });
 
+test('relatório mostra modelos e raciocínio conhecidos por tarefa e lê CSV antigo sem gravar', async t => {
+  const f = await fixture(t), file = path.join(f.p, 'docs/MEDIDAS.csv');
+  await salvarCSV(file, [
+    linha({ id: 'id-modelos', tarefa: 'Modelos conhecidos', claude_modelo: 'claude-ficticio-a+claude-ficticio-b', codex_modelo: 'codex-ficticio-a+codex-ficticio-b', codex_raciocinio: 'high+medium' }),
+    linha({ id: 'id-vazios', tarefa: 'Sem modelos' }),
+    linha({ id: 'id-parcial', tarefa: 'Somente raciocínio', codex_raciocinio: 'high' }),
+  ]);
+  const antes = await fs.readFile(file), texto = await relatorio({ arquivo: file });
+  const porTarefa = texto.split('Por tarefa:\n')[1].split('O que não deu para medir:')[0];
+  const conhecidos = porTarefa.split('Modelos conhecidos:\n')[1].split(' / Sem modelos:')[0];
+  assert.match(conhecidos, /modelo do Claude: claude-ficticio-a\+claude-ficticio-b/);
+  assert.match(conhecidos, /modelo do Codex: codex-ficticio-a\+codex-ficticio-b/);
+  assert.match(conhecidos, /raciocínio do Codex: high\+medium/);
+  const vazios = porTarefa.split('Sem modelos:\n')[1].split(' / Somente raciocínio:')[0];
+  assert.doesNotMatch(vazios, /modelo do|raciocínio do/);
+  const parcial = porTarefa.split('Somente raciocínio:\n')[1];
+  assert.match(parcial, /raciocínio do Codex: high/); assert.doesNotMatch(parcial, /modelo do/);
+  assert.deepEqual(await fs.readFile(file), antes);
+  const antiga = linha({ tarefa: 'Tarefa antiga' }), cs = colunas.slice(0, 18);
+  const legado = '\uFEFF' + cs.join(';') + '\r\n' + cs.map(c => antiga[c]).join(';') + '\r\n';
+  await gravar(file, legado);
+  const rel = await relatorio({ arquivo: file });
+  assert.match(rel, /Tarefas: 1\./); assert.match(rel, /Tarefa antiga/); assert.match(rel, /tokens novos \+ saída: 4\.600/);
+  assert.doesNotMatch(rel, /modelo do|raciocínio do|CSV que não puderam/);
+  assert.equal(await fs.readFile(file, 'utf8'), legado);
+});
+
