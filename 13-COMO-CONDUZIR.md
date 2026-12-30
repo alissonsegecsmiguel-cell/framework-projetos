@@ -91,7 +91,7 @@ Pedido pequeno e claro não precisa de plano: faça e conte. Pedido médio ou gr
 - Trabalho simples pede modelo mais leve. Sugira o mais forte para plano difícil, dinheiro, permissão e banco.
 - Nunca economize em segurança, conferência ou informação que a outra IA precisa.
 
-Enquanto trabalha, não narre cada etapa. Escreva se precisar de decisão ou se algo der errado, e traga o resumo no fim.
+Não narre cada etapa. Escreva se precisar de decisão ou se algo der errado, e traga o resumo no fim.
 
 ## Decidir ou perguntar
 
@@ -134,7 +134,7 @@ Em tarefa média ou grande, rode `node ../00-FRAMEWORK/15-MEDICAO/medir.mjs` com
 
 Nome sem cliente nem pessoa. Não calcule nem preencha número à mão. Se falhar, avise e siga: a medição não trava a entrega. Nenhuma regra muda por medição antes de 10 tarefas reais.
 
-Automação do GitHub é o Claude quem roda e confere: [GITHUB-ACTIONS.md](14-CONSULTA/GITHUB-ACTIONS.md).
+Automação do GitHub: o Claude roda e confere. [GITHUB-ACTIONS.md](14-CONSULTA/GITHUB-ACTIONS.md).
 
 ## Quando parar e avisar
 
