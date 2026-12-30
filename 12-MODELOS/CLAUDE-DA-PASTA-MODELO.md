@@ -23,3 +23,4 @@ Confira isso antes da primeira edição, também em conversa retomada. Para faze
 - Não narre as etapas. Escreva se precisar de uma decisão ou se algo der errado.
 - No fim, resumo curto: o que ficou pronto, o que não foi testado, como testar e o próximo passo recomendado.
 - Pergunta curta, resposta curta. Sem travessão, sem elogio automático e sem frase de efeito.
+- Conversa longa (já resumida, com mais de três entregas publicadas ou assunto novo): avise no fim, em uma linha, para eu abrir outra.

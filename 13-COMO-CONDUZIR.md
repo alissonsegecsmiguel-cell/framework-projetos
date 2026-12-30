@@ -89,7 +89,7 @@ Pedido pequeno e claro não precisa de plano: faça e conte. Pedido médio ou gr
 - Procure no código antes de abrir arquivo inteiro. Não releia o que já está na conversa.
 - Tarefa pequena não vai para o Codex. Tarefa repassada leva os arquivos e trechos certos, para ele não procurar tudo de novo.
 - Rode os testes ligados à mudança enquanto trabalha e a bateria completa uma vez, antes do commit.
-- Assunto novo: sugira uma conversa nova, depois de deixar o `HANDOFF.md` em dia.
+- **Conversa longa gasta limite a cada mensagem. Avise o Alisson para abrir outra** quando ela já tiver sido resumida automaticamente, passar de três entregas publicadas ou o assunto mudar. Antes, deixe o `HANDOFF.md` em dia. No fim da resposta, uma linha: "Esta conversa está longa: abra uma nova para o próximo pedido." Repita a cada entrega enquanto ele continuar nela.
 - Trabalho simples pede modelo mais leve. Sugira o mais forte para plano difícil, dinheiro, permissão e banco.
 - Nunca economize em segurança, conferência ou informação que a outra IA precisa.
 
