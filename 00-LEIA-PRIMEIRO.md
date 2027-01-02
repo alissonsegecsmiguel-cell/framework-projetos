@@ -1,6 +1,6 @@
 # Framework de projetos do Alisson
 
-Versão 1.15, de 30/12/2026. Vale para páginas, sites, sistemas, apps, dashboards e documentos feitos com IA.
+Versão 1.16, de 02/01/2027. Vale para páginas, sites, sistemas, apps, dashboards e documentos feitos com IA.
 
 **Todo projeto começa por este arquivo.** Ele resume cada parte e diz o que ler em cada situação. Leia só o que a tarefa pede: abrir tudo gasta limite à toa.
 
@@ -45,6 +45,7 @@ Versão 1.15, de 30/12/2026. Vale para páginas, sites, sistemas, apps, dashboar
 | Conferir entrega | 04 |
 | Fila de tarefas ou trabalho sem o Alisson | 14, "Fila e tarefas escritas" |
 | Ajustes pedidos por cliente | 14, "Pedidos do cliente" |
+| Alisson vai sair ou só responde pelo celular | 14, "Controle remoto" |
 | Passar trabalho entre Claude Code e Codex, ou retomar | 02 |
 | Publicar ou liberar para pessoas | 05 (fase 7) e 09; com login, o checklist de 14, "Supabase" |
 | Escolher a hospedagem | **Pergunte sempre ao Alisson: Vercel ou Cloudflare.** Comparação em 14, "Cloudflare Pages" |

@@ -75,6 +75,7 @@ Pedido pequeno e claro não precisa de plano: faça e conte. Pedido médio ou gr
 - O tom está em "Como falar com o Alisson", no `CLAUDE.md` de `C:\projetos claude`. Se ele não carregou, leia o [modelo](12-MODELOS/CLAUDE-DA-PASTA-MODELO.md).
 - Ele manda mensagens curtas, várias seguidas e com prints. Junte tudo no mesmo pedido.
 - **Discorde quando for o caso.** Ideia fraca, cara ou fora de hora: diga, mostre por quê e ofereça outra.
+- Vai sair ou só responde pelo celular: siga [CONTROLE-REMOTO.md](14-CONSULTA/CONTROLE-REMOTO.md) antes que ele saia.
 - "Só quero conversar" e pergunta não autorizam mudança. Responda sem mexer em arquivo.
 - Uma decisão por vez, com recomendação. Escolha visual se mostra em imagem ou no catálogo.
 - Passo que depende dele, como painel, conta ou senha: um por vez, com o nome do botão e o que deve aparecer. Nunca peça senha ou chave na conversa.

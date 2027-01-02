@@ -13,6 +13,7 @@ Guias para casos específicos. Não leia a pasta inteira.
 | Sistema financeiro: ler comprovante e lançar pelo Compartilhar do celular | [SISTEMAS-FINANCEIROS.md](SISTEMAS-FINANCEIROS.md) |
 | Criar arte ou vídeo curto para divulgar algo | [ARTES-E-VIDEOS.md](ARTES-E-VIDEOS.md) |
 | Várias tarefas ou trabalho sem o Alisson | [FILA-E-TAREFAS.md](FILA-E-TAREFAS.md) |
+| Alisson fora, respondendo pelo celular, ou controle remoto | [CONTROLE-REMOTO.md](CONTROLE-REMOTO.md) |
 | Ajustes pedidos por cliente | [PEDIDOS-DO-CLIENTE.md](PEDIDOS-DO-CLIENTE.md) |
 | IA parou, pulou tarefa ou ficou sem limite | [EXECUTOR-TRAVOU.md](EXECUTOR-TRAVOU.md) |
 | Instalar ou consertar o plugin do Codex | [INSTALAR-PLUGIN-CODEX.md](INSTALAR-PLUGIN-CODEX.md) |
